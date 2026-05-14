@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: taskhub-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/taskhub}
+    username: ${DB_USERNAME:taskhub}
+    password: ${DB_PASSWORD:taskhub}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:taskhub-taskhub-taskhub-taskhub-taskhub-taskhub-taskhub-taskhub}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+    issuer: ${JWT_ISSUER:taskhub-api}
